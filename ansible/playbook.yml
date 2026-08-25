@@ -1,0 +1,25 @@
+---
+- name: Configure Ubuntu Application Server
+  hosts: web
+  become: true
+
+  tasks:
+
+    - name: Install Nginx package
+      apt:
+        name: nginx
+        state: present
+        update_cache: true
+
+    - name: Create application user
+      user:
+        name: appuser
+        state: present
+        create_home: true
+        shell: /bin/bash
+
+    - name: Start and enable Nginx service
+      service:
+        name: nginx
+        state: started
+        enabled: true
